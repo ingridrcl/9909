@@ -196,3 +196,29 @@ button:disabled { opacity: .48; cursor: not-allowed; }
 .assessment-text-entry textarea::placeholder { color: #66786d; opacity: 1; }
 .assessment-empty .empty-icon { display: inline-flex; width: 42px; height: 42px; margin-bottom: 12px; align-items: center; justify-content: center; border-radius: 12px; background: #e7efe2; color: #365d43; }
 .assessment-empty .empty-icon svg { width: 20px; height: 20px; }
+
+
+/* Keep every navigation item visible when the window is narrow. */
+@media (max-width: 680px) {
+  .sidebar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-content: start;
+  }
+  .sidebar .logo {
+    grid-column: 1 / -1;
+    width: calc(100% - 44px);
+  }
+  .sidebar .nav-item {
+    min-width: 0;
+    width: 100%;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px 4px;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.2;
+  }
+  .sidebar .nav-arrow { display: none; }
+}
