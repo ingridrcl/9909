@@ -75,7 +75,7 @@ export default function Assessment() {
       const response = await fetch('/api/assessments', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ patients }) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Asesmen tidak dapat disimpan.');
-      setNotice('Asesmen tersimpan di cloud'); await refreshSaved();
+      setNotice('Asesmen tersimpan di cloud'); window.setTimeout(() => setNotice(''), 1800); await refreshSaved();
     } catch (e) { setCloudError(e instanceof Error ? e.message : 'Asesmen tidak dapat disimpan.'); }
     finally { setCloudBusy(false); }
   }
@@ -85,7 +85,7 @@ export default function Assessment() {
       const response = await fetch('/api/assessments?id=' + encodeURIComponent(id));
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Asesmen tidak dapat dibuka.');
-      setPatients(data.assessment.patients); setIndex(0); setFileName(data.assessment.title); setNotice('Asesmen cloud dibuka');
+      setPatients(data.assessment.patients); setIndex(0); setFileName(data.assessment.title); setNotice('Asesmen cloud dibuka'); window.setTimeout(() => setNotice(''), 1800);
     } catch (e) { setCloudError(e instanceof Error ? e.message : 'Asesmen tidak dapat dibuka.'); }
     finally { setCloudBusy(false); }
   }
