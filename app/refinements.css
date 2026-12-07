@@ -196,3 +196,32 @@ button:disabled { opacity: .48; cursor: not-allowed; }
 .assessment-text-entry textarea::placeholder { color: #66786d; opacity: 1; }
 .assessment-empty .empty-icon { display: inline-flex; width: 42px; height: 42px; margin-bottom: 12px; align-items: center; justify-content: center; border-radius: 12px; background: #e7efe2; color: #365d43; }
 .assessment-empty .empty-icon svg { width: 20px; height: 20px; }
+
+
+/* Keep every navigation item visible when the window is narrow. */
+@media (max-width: 680px) {
+  .sidebar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-content: start;
+  }
+  .sidebar .logo {
+    grid-column: 1 / -1;
+    width: calc(100% - 44px);
+  }
+  .sidebar .nav-item {
+    min-width: 0;
+    width: 100%;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px 4px;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.2;
+  }
+  .sidebar .nav-arrow { display: none; }
+}
+
+
+.assessment-cloud{margin:16px 0;padding:17px 19px;border:1px solid #dce4da;border-radius:12px;background:#fff;box-shadow:var(--surface-shadow)}.assessment-cloud-head{display:flex;align-items:center;justify-content:space-between;gap:14px}.assessment-cloud-head b,.assessment-cloud-head small,.assessment-cloud-list b,.assessment-cloud-list small{display:block}.assessment-cloud-head b{color:var(--pine);font-size:13px}.assessment-cloud-head small,.assessment-cloud-list small{margin-top:4px;color:#5e7065;font-size:10px}.assessment-cloud-head .primary{flex-shrink:0}.assessment-cloud-empty{margin:13px 0 0;color:#5e7065;font-size:11px}.assessment-cloud-list{list-style:none;margin:12px 0 0;padding:0}.assessment-cloud-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.assessment-cloud-list b{color:#263a30;font-size:12px}.assessment-cloud-list .secondary{flex-shrink:0;min-height:36px;padding:8px 13px}@media(max-width:680px){.assessment-cloud{padding:14px}.assessment-cloud-head{align-items:flex-start}.assessment-cloud-head small{max-width:34ch}.assessment-cloud-head .primary{padding:10px;font-size:10px}.assessment-cloud-list li{align-items:flex-start}}
