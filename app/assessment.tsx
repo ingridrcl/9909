@@ -11,7 +11,7 @@ const anamnesis = [
 const clinical = ['Laboratorium', 'Radiologi', 'Diagnosis Kerja', 'Diagnosis Banding', 'Terapi (Obat)', 'Planning'];
 const val = (p: Patient, key: string) => p[key]?.trim() || '—';
 const noUnit = (value: string) => value
-  .replace(/\s*(?:mm\s*hg|x\s*\/\s*menit|kali\s*\/\s*menit|\/\s*menit|bpm)\s*/gi, '')
+  .replace(/\s*(?:mm\s*hg|x\s*\/\s*(?:mnt|menit|min)|kali\s*\/\s*(?:mnt|menit|min)|(?:napas|denyut)\s*\/\s*(?:mnt|menit|min)|\/\s*(?:mnt|menit|min)|bpm)\s*/gi, '')
   .replace(/(?:[°º]\s*C\b|\bC(?:elsius)?\b|derajat\s*C(?:elsius)?\b)/gi, '').trim();
 
 export default function Assessment() {
